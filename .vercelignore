@@ -1,0 +1,7 @@
+Dr_Anchal_Goel_FAQ_Refined_Final
+.env
+.env.local
+.env.*.local
+node_modules
+dist
+*.log
