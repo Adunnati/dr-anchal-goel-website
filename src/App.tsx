@@ -17,25 +17,38 @@ export function App() {
 
   useEffect(() => {
     const heroCtaElement = heroCtaRef.current
-    if (!heroCtaElement || !('IntersectionObserver' in window)) return
+    if (!heroCtaElement) return
 
-    let heroCtasHaveEntered = false
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            heroCtasHaveEntered = true
-            setIsMobileCtaVisible(false)
-          } else if (heroCtasHaveEntered && entry.boundingClientRect.top < 0) {
-            setIsMobileCtaVisible(true)
-          }
-        }
-      },
-      { threshold: 0.05 },
-    )
+    const syncStickyVisibility = () => {
+      const rect = heroCtaElement.getBoundingClientRect()
+      setIsMobileCtaVisible(rect.bottom <= 68)
+    }
 
-    observer.observe(heroCtaElement)
-    return () => observer.disconnect()
+    syncStickyVisibility()
+
+    const observer =
+      'IntersectionObserver' in window
+        ? new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                setIsMobileCtaVisible(
+                  !entry.isIntersecting && entry.boundingClientRect.top < 0,
+                )
+              }
+            },
+            { threshold: 0.05 },
+          )
+        : null
+
+    observer?.observe(heroCtaElement)
+    window.addEventListener('scroll', syncStickyVisibility, { passive: true })
+    window.addEventListener('resize', syncStickyVisibility, { passive: true })
+
+    return () => {
+      observer?.disconnect()
+      window.removeEventListener('scroll', syncStickyVisibility)
+      window.removeEventListener('resize', syncStickyVisibility)
+    }
   }, [])
 
   return (

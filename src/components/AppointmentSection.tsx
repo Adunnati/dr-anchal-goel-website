@@ -13,6 +13,7 @@ import type { AppointmentFormData, CreateLeadPayload } from '../types'
 import {
   getLocalTodayIsoDate,
   isWeekday,
+  normalizeIndianMobile,
   validateAppointmentForm,
 } from '../utils/formValidation'
 import { getDeviceType, getTrackingDetails, splitName } from '../utils/tracking'
@@ -68,6 +69,11 @@ export function AppointmentSection() {
     if (invalidField === field) setInvalidField(null)
   }
 
+  const handlePhoneChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const cleaned = normalizeIndianMobile(event.target.value).slice(0, 10)
+    updateField('phone', cleaned)
+  }
+
   const handleDateChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value
     if (value && !isWeekday(value)) {
@@ -101,7 +107,7 @@ export function AppointmentSection() {
     }
 
     const name = formData.name.trim()
-    const phone = formData.phone.trim()
+    const phone = normalizeIndianMobile(formData.phone)
     const email = formData.email.trim()
     const { reason, date, timeSlot } = formData
 
@@ -272,14 +278,14 @@ export function AppointmentSection() {
                     type="tel"
                     inputMode="numeric"
                     pattern="[6-9][0-9]{9}"
-                    maxLength={10}
+                    maxLength={14}
                     autoComplete="tel"
                     required
                     placeholder="Enter 10-digit number"
                     className={invalidField === 'phone' ? 'is-error' : undefined}
                     aria-invalid={invalidField === 'phone'}
                     value={formData.phone}
-                    onChange={(e) => updateField('phone', e.target.value)}
+                    onChange={handlePhoneChange}
                   />
                 </div>
                 <div className="field">

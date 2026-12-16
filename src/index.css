@@ -1620,3 +1620,171 @@ html body main .hero-cta-actions.footer-final-actions > a.btn.hero-book-btn > .f
     min-width:0 !important;
   }
 }
+
+/* ==========================================================================
+   Mobile Viewport & Horizontal Overflow Guard (All Mobile Screens)
+   ========================================================================== */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+#root,
+main,
+section,
+footer {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.wrap {
+  max-width: 100%;
+}
+
+@keyframes mobileDrawerSlideIn {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (max-width: 1050px) {
+  /* Disable backdrop-filter on mobile/tablet header and hide closed drawer with display:none
+     so off-screen drawer transform never expands document scrollWidth on mobile browsers. */
+  header,
+  .site-header {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(251, 248, 255, 0.98);
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .site-header .navlinks:not(.is-open) {
+    display: none !important;
+    pointer-events: none;
+  }
+
+  .site-header .navlinks.is-open {
+    display: flex !important;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0);
+    animation: mobileDrawerSlideIn 0.24s ease;
+  }
+}
+
+@media (max-width: 760px) {
+  .mobile-cta {
+    width: 100% !important;
+    max-width: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .mobile-cta a {
+    min-width: 0 !important;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 900px) {
+  .appointment-main,
+  .faq-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .appointment-copy,
+  .appointment-form-card,
+  .faq-intro,
+  .faq-list {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  .header-info-item {
+    white-space: normal;
+  }
+
+  .trust-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .trust-card,
+  .meet-section .meet-profile-card,
+  .meet-section .meet-copy {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .care-cards,
+  .appointment-fields,
+  .opd-contact-strip,
+  .footer-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .care-card,
+  .appointment-form-card .field,
+  .appointment-form-card input,
+  .appointment-form-card select,
+  .opd-intro,
+  .opd-detail,
+  .footer-brand,
+  .footer-links,
+  .footer-opd,
+  .footer-connect {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .opd-contact-strip .opd-intro h3.opd-intro-heading-two-lines {
+    font-size: clamp(23px, 6.5vw, 28px);
+  }
+
+  html body main .hero-cta-actions.footer-final-actions > a.btn.hero-book-btn {
+    width: min(320px, 100%) !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero .hero-cta-actions {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .hero .hero-cta-actions .btn,
+  .hero .hero-cta-actions .hero-whatsapp-btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    white-space: normal;
+  }
+
+  .hero .hero-note {
+    right: 0 !important;
+    max-width: calc(100% - 12px) !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .trust-rating-line {
+    white-space: normal;
+  }
+
+  .site-header .header-brand .brand-copy strong,
+  .site-header .header-brand .brand-copy small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
